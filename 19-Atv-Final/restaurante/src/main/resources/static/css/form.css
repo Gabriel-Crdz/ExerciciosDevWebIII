@@ -1,0 +1,38 @@
+/* Labels */
+.form-label{
+    color: var(--preto);
+    font-weight: 600;
+}
+.form-check-label{
+    color: var(--preto);
+    font-weight: 600;
+    padding-left: 10px;
+}
+
+/* Inputs */
+.form-control{
+    border: 2px solid var(--preto);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus{
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px var(--cinza);
+}
+
+.table-custom{
+    border-collapse: separate;
+    border: 2px solid var(--preto);
+    border-spacing: 0;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.table-custom thead th{
+    background: var(--magenta);
+    color: white;
+}
+.table-custom td, .table-custom th{
+    border: none;
+    vertical-align: middle;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Pedidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/listar.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/header-cliente :: header}"></div>
+
+    <div class="container mt-5 mb-4">
+
+        <div th:if="${sucesso}" class="alert alert-success mb-0" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-success mb-0" th:text="${erro}"></div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <h3>Meus Pedidos</h3>
+                <a th:href="@{/cliente/pedidos/cadastrar}" class="btn btn-success">Novo Pedido</a>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <table class="table table-dark table-hover table-responsive">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mesa</th>
+                        <th>Produtos</th>
+                        <th>Total</th>
+                        <th>Por pessoa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.mesa.numero}"></td>
+                        <td>
+                            <div th:each="item : ${p.itens}">
+                                <span th:text="${item.quantidade}"></span> x
+                                <span th:text="${item.produto.nome}"></span>
+                            </div>
+                        </td>
+                        <td>R$ <span th:text="${p.total}"></span></td>
+                        <td>R$ <span th:text="${p.valorPorPessoa}"></span></td>
+                        <td th:text="${p.status != null ? p.status.descricao : 'Sem status'}"></td>
+                    </tr>
+
+                    <tr th:if="${pedidos.empty}">
+                        <td colspan="6" class="text-center">Nenhum pedido encontrado!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+
+</html>

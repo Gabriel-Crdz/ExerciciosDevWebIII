@@ -1,0 +1,26 @@
+/* Área principal */
+.login-container{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Card do login */
+.login-card{
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Alertas */
+.login-alerts{
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 1rem;
+}
+
+.login-alerts .alert{
+    border-radius: 12px;
+}

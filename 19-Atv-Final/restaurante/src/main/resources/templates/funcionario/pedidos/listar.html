@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/listar.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/header-funcionario :: header}"></div>
+
+    <div class="container mt-5 mb-4">
+
+        <!--Alertas-->
+        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+        
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <a th:if="${clienteFiltro != null}" th:href="@{/clientes}" class="btn btn-warning">Voltar</a>
+
+                <h3 th:text="${clienteFiltro != null ? 'Pedidos de ' + clienteFiltro.nome : 'Pedidos'}">Pedidos</h3>
+                
+                <a th:href="@{/pedidos/cadastrar}" class="btn btn-success">Novo Pedido</a>
+            </div>
+            <div class="card-body">
+
+
+                <form class="row g-3 mb-4" method="get" th:action="@{/pedidos}">
+                    <input th:if="${clienteFiltro != null}" type="hidden" name="clienteId" th:value="${clienteFiltro.id}">
+
+                    <!-- Caso não haja um cliente especifico -->
+                    <div class="col-md-4" th:if="${clienteFiltro == null}">
+                        <input type="text" class="form-control" name="cliente" th:value="${cliente}"
+                            placeholder="Buscar por cliente">
+                    </div>
+
+                    <div class="col-md-2" th:if="${clienteFiltro == null}">
+                        <input type="number" class="form-control" name="mesa" th:value="${mesa}"
+                            placeholder="Mesa">
+                    </div>
+
+                    <!-- Caso haja um cliente especifico -->
+                    <div class="col-md-5" th:if="${clienteFiltro != null}">
+                        <input type="number" class="form-control" name="mesa" th:value="${mesa}"
+                            placeholder="Mesa">
+                    </div>
+
+                    <div class="col-md-2" th:if="${clienteFiltro == null}">
+                        <select class="form-select form-control" name="status">
+                            <option value="">Todos</option>
+                            <option th:each="status : ${statusOpcoes}"
+                                    th:value="${status}"
+                                    th:text="${status.descricao}"
+                                    th:selected="${status == statusSelecionado}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Caso haja um cliente especifico -->
+                    <div class="col-md-3" th:if="${clienteFiltro != null}">
+                        <select class="form-select form-control" name="status">
+                            <option value="">Todos</option>
+                            <option th:each="status : ${statusOpcoes}"
+                                    th:value="${status}"
+                                    th:text="${status.descricao}"
+                                    th:selected="${status == statusSelecionado}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                    </div>
+
+                    <div class="col-md-2">
+                        <a th:if="${clienteFiltro == null}" th:href="@{/pedidos}" class="btn btn-danger w-100">Limpar</a>
+                        <a th:if="${clienteFiltro != null}" th:href="@{/pedidos(clienteId=${clienteFiltro.id})}" class="btn btn-danger w-100">Limpar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <table class="table table-dark table-hover table-responsive">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Mesa</th>
+                        <th>Data</th>
+                        <th>Produtos</th>
+                        <th>Total</th>
+                        <th>Por pessoa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.cliente.nome}"></td>
+                        <td th:text="${p.mesa.numero}"></td>
+                        <td th:text="${p.dataHora != null ? #temporals.format(p.dataHora, 'dd/MM/yyyy HH:mm') : '-'}"></td>
+                        <td>
+                            <div th:each="item : ${p.itens}">
+                                <span th:text="${item.quantidade}"></span> x
+                                <span th:text="${item.produto.nome}"></span>
+                            </div>
+                        </td>
+                        <td>R$ <span th:text="${p.total}"></span></td>
+                        <td>R$ <span th:text="${p.valorPorPessoa}"></span></td>
+                        <td>
+                            <small>
+                            <form th:action="@{/pedidos/status/{id}(id=${p.id})}" method="post" class="input-group input-group-sm" >
+                                <select class="form-select" name="status" >
+                                    <option th:each="status : ${statusOpcoes}"
+                                            th:value="${status}"
+                                            th:text="${status.descricao}"
+                                            th:selected="${p.status == status}">
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn btn-primary">OK</button>
+
+                            </form>
+                            </small>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${pedidos.empty}">
+                        <td colspan="8" class="text-center">Nenhum pedido encontrado!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

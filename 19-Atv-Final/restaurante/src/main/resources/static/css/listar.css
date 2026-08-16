@@ -1,0 +1,26 @@
+/* Tabela */
+.table{
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Cabeçalho da tabela */
+.table thead th{
+    background-color: var(--magenta);
+    color: var(--branco);
+    padding: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Corpo da tabela */
+.table tbody td{
+    padding: 1rem;
+}
+
+.table th, .table td{
+    border: none;
+}
